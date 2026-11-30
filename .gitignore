@@ -3,6 +3,8 @@
 !.gitignore
 !*.template
 certs/
+!.gitea/
+!.gitea/**
 
 # Terraform
 **/.terraform/
