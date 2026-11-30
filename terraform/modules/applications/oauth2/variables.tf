@@ -26,8 +26,9 @@ variable "refresh_token_threshold" {
 variable "allowed_redirect_uris" {
   description = "List of allowed redirect URIs"
   type = list(object({
-    url           = string
-    matching_mode = optional(string, "strict")
+    redirect_uri_type = optional(string, "authorization")
+    url               = string
+    matching_mode     = optional(string, "strict")
   }))
   default = []
 }

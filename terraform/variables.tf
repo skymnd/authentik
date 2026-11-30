@@ -74,8 +74,9 @@ variable "oauth2_providers" {
     access_token_validity   = optional(string, "minutes=5")
     refresh_token_threshold = optional(string, "hours=1")
     allowed_redirect_uris = optional(list(object({
-      url           = string
-      matching_mode = optional(string, "strict")
+      redirect_uri_type = optional(string, "authorization")
+      url               = string
+      matching_mode     = optional(string, "strict")
     })), [])
     sub_mode             = optional(string, "hashed_user_id")
     logout_method        = optional(string, "backchannel")
