@@ -1,8 +1,10 @@
 resource "authentik_provider_ldap" "ldap" {
-  name        = var.name
-  base_dn     = var.base_dn
-  bind_flow   = var.bind_flow
-  unbind_flow = var.unbind_flow
+  name            = var.name
+  base_dn         = var.base_dn
+  bind_flow       = var.bind_flow
+  unbind_flow     = var.unbind_flow
+  certificate     = var.certificate
+  tls_server_name = var.tls_server_name
 }
 
 resource "authentik_application" "app" {
