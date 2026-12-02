@@ -18,7 +18,7 @@ services:
     restart: unless-stopped
     volumes:
     - database:/var/lib/postgresql/data
-  
+
   server:
     command: server
     depends_on:
@@ -32,7 +32,7 @@ services:
       AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
       AUTHENTIK_POSTGRESQL__USER: ${PG_USER:-authentik}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
-    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.7}
+    image: ghcr.io/goauthentik/server:2026.8.7
     ports:
     - ${COMPOSE_PORT_HTTP:-9000}:9000
     - ${COMPOSE_PORT_HTTPS:-9443}:9443
@@ -42,7 +42,7 @@ services:
     volumes:
     - ./data:/data
     - ./custom-templates:/templates
-  
+
   worker:
     command: worker
     depends_on:
@@ -56,7 +56,7 @@ services:
       AUTHENTIK_POSTGRESQL__PASSWORD: ${PG_PASS}
       AUTHENTIK_POSTGRESQL__USER: ${PG_USER:-authentik}
       AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?secret key required}
-    image: ${AUTHENTIK_IMAGE:-ghcr.io/goauthentik/server}:${AUTHENTIK_TAG:-2026.8.7}
+    image: ghcr.io/goauthentik/server:2026.8.7
     restart: unless-stopped
     shm_size: 512mb
     user: root
@@ -65,7 +65,7 @@ services:
     - ./data:/data
     - ./certs:/certs
     - ./custom-templates:/templates
-  
+
   certbot:
     entrypoint: ["/bin/sh", "/run/certbot-loop.sh"]
     environment:
