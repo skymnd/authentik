@@ -67,25 +67,7 @@ services:
     - ./custom-templates:/templates
   
   certbot:
-    command: |
-      set -eu
-      certbot certonly \
-        --non-interactive \
-        --agree-tos \
-        --email "$$CERTBOT_EMAIL" \
-        --dns-cloudflare \
-        --dns-cloudflare-credentials /run/secrets/cloudflare.ini \
-        --dns-cloudflare-propagation-seconds 30 \
-        --keep-until-expiring \
-        --cert-name ldap-outpost \
-        -d "$$LDAP_CERT_DOMAIN"
-      while :; do
-        sleep 12h
-        certbot renew --non-interactive --quiet
-      done
-    entrypoint:
-    - /bin/sh
-    - -c
+    entrypoint: ["/bin/sh", "/run/certbot-loop.sh"]
     environment:
       CERTBOT_EMAIL: ${CERTBOT_EMAIL:?certificate email required}
       LDAP_CERT_DOMAIN: ${LDAP_CERT_DOMAIN:?LDAP certificate domain required}
@@ -94,6 +76,7 @@ services:
     volumes:
     - ./certs:/etc/letsencrypt
     - ./certbot/cloudflare.ini:/run/secrets/cloudflare.ini:ro
+    - ./certbot/certbot-loop.sh:/run/certbot-loop.sh:ro
 volumes:
   database:
     driver: local
