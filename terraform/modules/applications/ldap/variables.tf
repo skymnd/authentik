@@ -18,6 +18,17 @@ variable "base_dn" {
   type        = string
 }
 
+variable "certificate" {
+  description = "Authentik certificate key pair ID used by the LDAP provider"
+  type        = string
+}
+
+variable "tls_server_name" {
+  description = "DNS name clients use to connect to the LDAP outpost"
+  type        = string
+  default     = null
+}
+
 variable "bind_flow" {
   description = "LDAP bind flow ID"
   type        = string

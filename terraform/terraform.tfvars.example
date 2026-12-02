@@ -116,6 +116,7 @@ ldap_providers = {
     application_name = "Jellyfin LDAP"
     application_slug = "jellyfin-ldap"
     base_dn          = "dc=ldap,dc=example,dc=com"
+    tls_server_name  = "ldap.example.com"
   }
 }
 

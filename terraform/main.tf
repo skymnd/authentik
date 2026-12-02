@@ -101,6 +101,8 @@ module "ldap" {
   application_name = each.value.application_name
   application_slug = each.value.application_slug
   base_dn          = each.value.base_dn
+  certificate      = data.authentik_certificate_key_pair.ldap_outpost.id
+  tls_server_name  = each.value.tls_server_name
   bind_flow        = authentik_flow.authentication.uuid
   unbind_flow      = authentik_flow.invalidation.uuid
   user_members     = local.application_users[each.key]

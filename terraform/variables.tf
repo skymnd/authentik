@@ -122,6 +122,7 @@ variable "ldap_providers" {
     application_name = string
     application_slug = string
     base_dn          = string
+    tls_server_name  = string
   }))
   default = {}
 }
