@@ -5,6 +5,7 @@ resource "authentik_provider_ldap" "ldap" {
   unbind_flow     = var.unbind_flow
   certificate     = var.certificate
   tls_server_name = var.tls_server_name
+  mfa_support     = true
 }
 
 resource "authentik_application" "app" {
