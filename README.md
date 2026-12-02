@@ -38,6 +38,35 @@ Authentik worker. Certbot checks for renewal every 12 hours. Keep the
 Cloudflare credentials file and the certificate directory out of version
 control.
 
+## Jellyfin LDAP integration
+
+Jellyfin uses the LDAP Authentication plugin to authenticate against the
+Authentik LDAP outpost. The authentication is configured to use the MFA
+settings, so a user who has MFA enabled should type in their password as
+`<password>;<token>`, where `<password>` is the password they would
+normally use to log in to Authentik and `<token>` is the current TOTP token.
+
+See the [docs](https://integrations.goauthentik.io/media/jellyfin/).
+After deploying, install the LDAP Authentication plugin in Jellyfin,
+then open its settings from **Dashboard > Plugins** and use:
+
+| Jellyfin setting | Value |
+| --- | --- |
+| LDAP Server | `ldap.example.com` (the `tls_server_name` / `LDAP_CERT_DOMAIN` host) |
+| LDAP Port | `636` |
+| Secure LDAP | Enabled |
+| LDAP Bind User | `cn=jellyfin-ldap-ldapservice,ou=users,dc=ldap,dc=example,dc=com` |
+| LDAP Bind User Password | Generated service-account password from Terraform output `ldap_service_accounts.jellyfin.password` |
+| LDAP Base DN for searches | `dc=ldap,dc=example,dc=com` |
+| LDAP Search Filter | `(memberOf=cn=Jellyfin LDAP Users,ou=groups,dc=ldap,dc=example,dc=com)` |
+| LDAP Search Attributes | `uid, cn, mail, displayName` |
+| LDAP Uid Attribute | `uid` |
+| LDAP Username Attribute | `cn` |
+| Enable User Creation | Enabled |
+| LDAP Admin Filter | `(memberOf=cn=Jellyfin LDAP Admins,ou=groups,dc=ldap,dc=example,dc=com)` |
+
+Retrieve the service accounts password from the terraform state.
+
 ## Terraform
 
 Authentik resources (users, groups, applications, and flows) are
