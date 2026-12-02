@@ -115,6 +115,24 @@ variable "proxy_providers" {
   default = {}
 }
 
+variable "ldap_providers" {
+  description = "Map of LDAP providers"
+  type = map(object({
+    name             = string
+    application_name = string
+    application_slug = string
+    base_dn          = string
+  }))
+  default = {}
+}
+
+# This should be able to be turned into a data block in the future
+variable "ldap_outpost_service_connection_id" {
+  description = "UUID of the local Docker service connection used to deploy the LDAP outpost"
+  type        = string
+  default     = "401f2dd0-8204-4c6b-a12f-495a760768ff"
+}
+
 variable "roles" {
   description = "Map of roles"
   type = map(object({
