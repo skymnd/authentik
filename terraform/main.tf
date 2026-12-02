@@ -93,10 +93,31 @@ module "proxy" {
   admin_members            = local.application_admins[each.key]
 }
 
+module "ldap" {
+  source   = "./modules/applications/ldap"
+  for_each = var.ldap_providers
+
+  name             = each.value.name
+  application_name = each.value.application_name
+  application_slug = each.value.application_slug
+  base_dn          = each.value.base_dn
+  bind_flow        = authentik_flow.authentication.uuid
+  unbind_flow      = authentik_flow.invalidation.uuid
+  user_members     = local.application_users[each.key]
+  admin_members    = local.application_admins[each.key]
+}
+
 resource "authentik_outpost" "embedded" {
   name               = "authentik Embedded Outpost"
   type               = "proxy"
   protocol_providers = [for k, v in module.proxy : v.provider_id]
+}
+
+resource "authentik_outpost" "ldap" {
+  name               = "LDAP Outpost"
+  type               = "ldap"
+  protocol_providers = [for k, v in module.ldap : v.provider_id]
+  service_connection = var.ldap_outpost_service_connection_id
 }
 
 resource "authentik_property_mapping_provider_scope" "nextcloud" {

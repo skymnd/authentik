@@ -13,7 +13,7 @@ locals {
     )
   }
 
-  all_app_keys = toset(concat(keys(var.oauth2_providers), keys(var.proxy_providers)))
+  all_app_keys = toset(concat(keys(var.oauth2_providers), keys(var.proxy_providers), keys(var.ldap_providers)))
 
   application_users = {
     for app_key in local.all_app_keys : app_key => concat(
@@ -30,4 +30,5 @@ locals {
       [for key, user in authentik_user.service_accounts : user.id if contains(var.service_accounts[key].admin_groups, app_key)],
     )
   }
+
 }

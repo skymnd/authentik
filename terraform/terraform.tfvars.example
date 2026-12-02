@@ -6,7 +6,7 @@ admins = {
     username     = "alice"
     name         = "Alice"
     groups       = ["admins"]
-    admin_groups = ["photos"]
+    admin_groups = ["photos", "videos"]
   }
 }
 
@@ -18,12 +18,12 @@ users = {
   bob = {
     username = "bob"
     name     = "Bob"
-    groups   = ["users", "photos"]
+    groups   = ["users", "photos", "videos"]
   }
   carol = {
     username = "carol"
     name     = "Carol"
-    groups   = ["users", "photos"]
+    groups   = ["users", "photos", "videos"]
   }
 }
 
@@ -32,14 +32,7 @@ user_emails = {
   carol = "carol@example.com"
 }
 
-service_accounts = {
-  ldapservice = {
-    username   = "ldapservice"
-    name       = "ldapservice"
-    groups     = []
-    attributes = "{\"goauthentik.io/user/token-expires\": false}"
-  }
-}
+service_accounts = {}
 
 groups = {
   admins = { is_superuser = true }
@@ -116,5 +109,17 @@ proxy_providers = {
     available_everywhere  = false
   }
 }
+
+ldap_providers = {
+  jellyfin = {
+    name             = "Jellyfin LDAP Provider"
+    application_name = "Jellyfin LDAP"
+    application_slug = "jellyfin-ldap"
+    base_dn          = "dc=ldap,dc=example,dc=com"
+  }
+}
+
+# UUID of the local Docker service connection in Authentik (Outposts > Service Connections).
+ldap_outpost_service_connection_id = "replace-with-docker-service-connection-uuid"
 
 roles = {}
