@@ -11,8 +11,14 @@ resource "authentik_provider_ldap" "ldap" {
 resource "authentik_application" "app" {
   name               = var.application_name
   slug               = var.application_slug
+  meta_launch_url    = var.meta_launch_url
+  meta_description   = var.meta_description
+  meta_publisher     = var.meta_publisher
+  meta_icon          = var.meta_icon
   protocol_provider  = authentik_provider_ldap.ldap.id
+  open_in_new_tab    = var.open_in_new_tab
   policy_engine_mode = "any"
+  group              = var.application_group
 }
 
 resource "authentik_group" "app_users" {

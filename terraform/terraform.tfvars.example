@@ -111,10 +111,14 @@ proxy_providers = {
 }
 
 ldap_providers = {
-  jellyfin = {
-    name             = "Jellyfin LDAP Provider"
-    application_name = "Jellyfin LDAP"
-    application_slug = "jellyfin-ldap"
+  stream = {
+    name             = "Stream Provider"
+    application_name = "stream"
+    application_slug = "stream"
+    meta_launch_url  = "https://stream.example.com"
+    meta_description = "Self-hosted media server."
+    meta_publisher   = ""
+    meta_icon        = "application-icons/stream.svg"
     base_dn          = "dc=ldap,dc=example,dc=com"
     tls_server_name  = "ldap.example.com"
   }

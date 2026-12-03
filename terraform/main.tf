@@ -97,16 +97,22 @@ module "ldap" {
   source   = "./modules/applications/ldap"
   for_each = var.ldap_providers
 
-  name             = each.value.name
-  application_name = each.value.application_name
-  application_slug = each.value.application_slug
-  base_dn          = each.value.base_dn
-  certificate      = data.authentik_certificate_key_pair.ldap_outpost.id
-  tls_server_name  = each.value.tls_server_name
-  bind_flow        = authentik_flow.authentication.uuid
-  unbind_flow      = authentik_flow.invalidation.uuid
-  user_members     = local.application_users[each.key]
-  admin_members    = local.application_admins[each.key]
+  name              = each.value.name
+  application_name  = each.value.application_name
+  application_slug  = each.value.application_slug
+  meta_launch_url   = each.value.meta_launch_url
+  meta_description  = each.value.meta_description
+  meta_publisher    = each.value.meta_publisher
+  meta_icon         = each.value.meta_icon
+  open_in_new_tab   = each.value.open_in_new_tab
+  application_group = each.value.available_everywhere ? local.application_groups.everywhere : local.application_groups.home
+  base_dn           = each.value.base_dn
+  certificate       = data.authentik_certificate_key_pair.ldap_outpost.id
+  tls_server_name   = each.value.tls_server_name
+  bind_flow         = authentik_flow.authentication.uuid
+  unbind_flow       = authentik_flow.invalidation.uuid
+  user_members      = local.application_users[each.key]
+  admin_members     = local.application_admins[each.key]
 }
 
 resource "authentik_outpost" "embedded" {

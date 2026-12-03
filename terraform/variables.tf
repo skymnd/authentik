@@ -118,11 +118,17 @@ variable "proxy_providers" {
 variable "ldap_providers" {
   description = "Map of LDAP providers"
   type = map(object({
-    name             = string
-    application_name = string
-    application_slug = string
-    base_dn          = string
-    tls_server_name  = string
+    name                 = string
+    application_name     = string
+    application_slug     = string
+    meta_launch_url      = string
+    meta_description     = string
+    meta_publisher       = string
+    meta_icon            = optional(string, "")
+    open_in_new_tab      = optional(bool, false)
+    available_everywhere = optional(bool, false)
+    base_dn              = string
+    tls_server_name      = string
   }))
   default = {}
 }
