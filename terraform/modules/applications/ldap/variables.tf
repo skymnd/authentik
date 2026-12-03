@@ -13,6 +13,39 @@ variable "application_slug" {
   type        = string
 }
 
+variable "meta_launch_url" {
+  description = "Launch URL shown for the application"
+  type        = string
+}
+
+variable "meta_description" {
+  description = "Description shown for the application"
+  type        = string
+}
+
+variable "meta_publisher" {
+  description = "Publisher shown for the application"
+  type        = string
+}
+
+variable "meta_icon" {
+  description = "Icon path shown for the application"
+  type        = string
+  default     = ""
+}
+
+variable "open_in_new_tab" {
+  description = "Whether to open the application in a new tab"
+  type        = bool
+  default     = false
+}
+
+variable "application_group" {
+  description = "Application group"
+  type        = string
+  default     = ""
+}
+
 variable "base_dn" {
   description = "LDAP provider base DN"
   type        = string
