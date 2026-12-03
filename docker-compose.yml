@@ -71,7 +71,7 @@ services:
     environment:
       CERTBOT_EMAIL: ${CERTBOT_EMAIL:?certificate email required}
       LDAP_CERT_DOMAIN: ${LDAP_CERT_DOMAIN:?LDAP certificate domain required}
-    image: certbot/dns-cloudflare:v5.10.0
+    image: certbot/dns-cloudflare:v5.10.0@sha256:6d5e1e84f687ce81786c97cbeccb9dda94d86bbb29a81dbb85527bd68008d77d
     restart: unless-stopped
     volumes:
     - ./certs:/etc/letsencrypt
