@@ -25,3 +25,12 @@ resource "authentik_flow" "invalidation" {
   background         = "/static/dist/assets/images/flow_background.jpg"
   compatibility_mode = false
 }
+
+resource "authentik_flow" "recovery" {
+  name               = "recovery-flow"
+  slug               = "recovery-flow"
+  title              = "Password Recovery"
+  designation        = "recovery"
+  authentication     = "require_unauthenticated"
+  compatibility_mode = false
+}
