@@ -73,3 +73,9 @@ Authentik resources (users, groups, applications, and flows) are
 managed as code using Terraform. See the
 [terraform/README.md](terraform/README.md) for setup instructions
 and details on what is managed.
+
+## AWS IAM Identity Center
+
+Authentik is also the identity source for AWS IAM Identity Center (SAML
+sign-in, SCIM provisioning). See
+[docs/aws-identity-center.md](docs/aws-identity-center.md).

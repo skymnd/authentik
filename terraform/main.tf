@@ -115,6 +115,66 @@ module "ldap" {
   admin_members     = local.application_admins[each.key]
 }
 
+module "aws_identity_center" {
+  source = "./modules/applications/saml"
+  count  = var.aws_identity_center == null ? 0 : 1
+
+  name                     = "Provider for ${var.aws_identity_center.application_name}"
+  acs_url                  = var.aws_identity_center.acs_url
+  audience                 = var.aws_identity_center.audience
+  signing_key              = data.authentik_certificate_key_pair.self_signed.id
+  name_id_mapping          = data.authentik_property_mapping_provider_saml.email.id
+  authorization_flow_uuid  = authentik_flow.authorization.uuid
+  invalidation_flow_uuid   = authentik_flow.invalidation.uuid
+  application_name         = var.aws_identity_center.application_name
+  application_slug         = var.aws_identity_center.application_slug
+  meta_launch_url          = var.aws_identity_center.launch_url
+  meta_description         = var.aws_identity_center.meta_description
+  meta_publisher           = var.aws_identity_center.meta_publisher
+  meta_icon                = var.aws_identity_center.meta_icon
+  application_group        = local.application_groups.everywhere
+  access_group_ids         = local.aws_access_group_ids
+  backchannel_provider_ids = [for p in authentik_provider_scim.aws : p.id]
+}
+
+# IAM Identity Center matches the SAML NameID to the SCIM userName, so both
+# must be the email address. It also rejects the "photos" attribute.
+resource "authentik_property_mapping_provider_scim" "aws_user" {
+  count = local.aws_scim_enabled ? 1 : 0
+
+  # Sorts after the default user mapping so that these keys win when merged.
+  name       = "zz AWS SCIM User"
+  expression = <<EOF
+return {
+    "photos": None,
+    "userName": request.user.email,
+}
+EOF
+}
+
+# Provisions the members of the access groups into IAM Identity Center. Created
+# only once SCIM has been enabled in AWS and scim_url is set.
+resource "authentik_provider_scim" "aws" {
+  count = local.aws_scim_enabled ? 1 : 0
+
+  name               = "AWS IAM Identity Center SCIM"
+  url                = var.aws_identity_center.scim_url
+  token              = var.aws_identity_center_scim_token
+  compatibility_mode = "aws"
+  dry_run            = var.aws_identity_center.scim_dry_run
+
+  exclude_users_service_account = true
+  group_filters                 = local.aws_access_group_ids
+
+  property_mappings = [
+    data.authentik_property_mapping_provider_scim.user.id,
+    authentik_property_mapping_provider_scim.aws_user[0].id,
+  ]
+  property_mappings_group = [
+    data.authentik_property_mapping_provider_scim.group.id,
+  ]
+}
+
 resource "authentik_outpost" "embedded" {
   name               = "authentik Embedded Outpost"
   type               = "proxy"

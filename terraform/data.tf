@@ -19,3 +19,16 @@ data "authentik_property_mapping_provider_scope" "email" {
 data "authentik_property_mapping_provider_scope" "profile" {
   managed = "goauthentik.io/providers/oauth2/scope-profile"
 }
+
+# NameID for AWS IAM Identity Center, which requires the email address format.
+data "authentik_property_mapping_provider_saml" "email" {
+  managed = "goauthentik.io/providers/saml/email"
+}
+
+data "authentik_property_mapping_provider_scim" "user" {
+  managed = "goauthentik.io/providers/scim/user"
+}
+
+data "authentik_property_mapping_provider_scim" "group" {
+  managed = "goauthentik.io/providers/scim/group"
+}

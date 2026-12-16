@@ -18,6 +18,9 @@ applications, and authentication flows.
   with an embedded outpost for forward auth
 - **Per-application access control** - users and admins are bound to
   applications through group assignments
+- **AWS IAM Identity Center** - SAML sign-in and SCIM provisioning,
+  via the `modules/applications/saml` module. See
+  [../docs/aws-identity-center.md](../docs/aws-identity-center.md)
 
 ## Prerequisites
 

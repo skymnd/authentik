@@ -133,6 +133,36 @@ variable "ldap_providers" {
   default = {}
 }
 
+variable "aws_identity_center" {
+  description = <<EOT
+AWS IAM Identity Center integration (SAML sign-in plus optional SCIM provisioning).
+Leave null to skip. Fill acs_url and audience after switching the Identity Center
+identity source to an external IdP, and scim_url after enabling automatic provisioning.
+access_groups must be keys of var.groups; only their members can sign in or are provisioned.
+EOT
+  type = object({
+    acs_url          = string
+    audience         = string
+    launch_url       = optional(string, "")
+    access_groups    = list(string)
+    scim_url         = optional(string)
+    scim_dry_run     = optional(bool, true)
+    application_name = optional(string, "AWS")
+    application_slug = optional(string, "aws")
+    meta_icon        = optional(string, "")
+    meta_description = optional(string, "AWS access portal (IAM Identity Center).")
+    meta_publisher   = optional(string, "Amazon Web Services")
+  })
+  default = null
+}
+
+variable "aws_identity_center_scim_token" {
+  description = "SCIM access token from AWS IAM Identity Center"
+  type        = string
+  default     = null
+  sensitive   = true
+}
+
 # This should be able to be turned into a data block in the future
 variable "ldap_outpost_service_connection_id" {
   description = "UUID of the local Docker service connection used to deploy the LDAP outpost"

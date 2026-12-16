@@ -128,3 +128,27 @@ ldap_providers = {
 ldap_outpost_service_connection_id = "replace-with-docker-service-connection-uuid"
 
 roles = {}
+
+# AWS IAM Identity Center (SAML sign-in + SCIM provisioning).
+# Leave aws_identity_center out until the Identity Center identity source has
+# been switched to an external IdP; see ../docs/aws-identity-center.md.
+#
+# 1. Add the groups below to `groups`, put users in them via their `groups`
+#    list, and make sure each user's email matches their Identity Center username.
+# 2. Set acs_url and audience from the Identity Center console, then apply.
+# 3. After enabling automatic provisioning, set scim_url and the token, then apply.
+#
+# groups = {
+#   ergo-users = { is_superuser = false }
+#   aws-admins = { is_superuser = false }
+# }
+#
+# aws_identity_center = {
+#   acs_url       = "https://eu-west-2.signin.aws.amazon.com/platform/saml/acs/<id>"
+#   audience      = "https://eu-west-2.signin.aws.amazon.com/platform/saml/<id>"
+#   launch_url    = "https://d-xxxxxxxxxx.awsapps.com/start"
+#   access_groups = ["ergo-users", "aws-admins"]
+#   # scim_url      = "https://scim.eu-west-2.amazonaws.com/<id>/scim/v2/"
+#   # scim_dry_run  = true
+# }
+# aws_identity_center_scim_token = "scim-access-token"
