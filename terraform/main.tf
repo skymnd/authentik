@@ -40,7 +40,7 @@ module "oauth2" {
   client_type             = each.value.client_type
   access_token_validity   = each.value.access_token_validity
   refresh_token_threshold = each.value.refresh_token_threshold
-  signing_key             = data.authentik_certificate_key_pair.self_signed.id
+  signing_key             = data.authentik_certificate_key_pair.oauth2.id
   property_mappings = concat([
     data.authentik_property_mapping_provider_scope.openid.id,
     data.authentik_property_mapping_provider_scope.email.id,
@@ -122,7 +122,7 @@ module "aws_identity_center" {
   name                     = "Provider for ${var.aws_identity_center.application_name}"
   acs_url                  = var.aws_identity_center.acs_url
   audience                 = var.aws_identity_center.audience
-  signing_key              = data.authentik_certificate_key_pair.self_signed.id
+  signing_key              = data.authentik_certificate_key_pair.aws_saml.id
   name_id_mapping          = data.authentik_property_mapping_provider_saml.email.id
   authorization_flow_uuid  = authentik_flow.authorization.uuid
   invalidation_flow_uuid   = authentik_flow.invalidation.uuid

@@ -1,5 +1,9 @@
-data "authentik_certificate_key_pair" "self_signed" {
-  name = "authentik Self-signed Certificate"
+data "authentik_certificate_key_pair" "oauth2" {
+  name = "oauth2-signing"
+}
+
+data "authentik_certificate_key_pair" "aws_saml" {
+  name = "aws-saml-signing"
 }
 
 data "authentik_certificate_key_pair" "ldap_outpost" {
