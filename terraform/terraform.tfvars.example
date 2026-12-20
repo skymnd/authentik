@@ -79,6 +79,17 @@ oauth2_providers = {
     meta_icon         = "application-icons/photos.svg"
     available_everywhere = false
   }
+  coder = {
+    name                  = "Provider for Coder"
+    allowed_redirect_uris = [{ url = "https://coder.example.com/oidc/callback" }]
+    application_name      = "Coder"
+    application_slug      = "coder"
+    meta_launch_url       = "https://coder.example.com"
+    meta_description      = "Cloud development environments."
+    meta_publisher        = "Coder Technologies"
+    meta_icon             = ""
+    available_everywhere  = false
+  }
   virt = {
     name              = "Provider for Virt"
     sub_mode          = "user_email"
