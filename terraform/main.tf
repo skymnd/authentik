@@ -46,7 +46,8 @@ module "oauth2" {
     data.authentik_property_mapping_provider_scope.email.id,
     data.authentik_property_mapping_provider_scope.profile.id,
     ],
-    each.key == "nextcloud" ? [authentik_property_mapping_provider_scope.nextcloud.id] : []
+    each.key == "nextcloud" ? [authentik_property_mapping_provider_scope.nextcloud.id] : [],
+    each.key == "coder" ? [data.authentik_property_mapping_provider_scope.offline_access.id] : []
   )
   allowed_redirect_uris    = each.value.allowed_redirect_uris
   sub_mode                 = each.value.sub_mode

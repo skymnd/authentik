@@ -81,7 +81,7 @@ oauth2_providers = {
   }
   coder = {
     name                  = "Provider for Coder"
-    allowed_redirect_uris = [{ url = "https://coder.example.com/oidc/callback" }]
+    allowed_redirect_uris = [{ url = "https://coder.example.com/api/v2/users/oidc/callback" }]
     application_name      = "Coder"
     application_slug      = "coder"
     meta_launch_url       = "https://coder.example.com"
