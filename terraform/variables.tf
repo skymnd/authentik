@@ -67,10 +67,14 @@ variable "groups" {
 }
 
 variable "oauth2_providers" {
+  # grant_types: providers created on recent authentik versions start with no
+  # allowed grant types, so every sign-in fails with invalid_request. Set it for
+  # new providers. Leaving it unset keeps an existing provider's setting.
   description = "Map of OAuth2/OIDC providers"
   type = map(object({
     name                    = string
     client_type             = optional(string, "confidential")
+    grant_types             = optional(list(string))
     access_token_validity   = optional(string, "minutes=5")
     refresh_token_threshold = optional(string, "hours=1")
     allowed_redirect_uris = optional(list(object({

@@ -38,6 +38,7 @@ module "oauth2" {
 
   name                    = each.value.name
   client_type             = each.value.client_type
+  grant_types             = each.value.grant_types
   access_token_validity   = each.value.access_token_validity
   refresh_token_threshold = each.value.refresh_token_threshold
   signing_key             = data.authentik_certificate_key_pair.oauth2.id

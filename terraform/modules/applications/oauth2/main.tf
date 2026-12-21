@@ -10,6 +10,7 @@ resource "authentik_provider_oauth2" "oauth2" {
   authentication_flow     = var.authentication_flow_uuid
   client_id               = random_string.client_id.result
   client_type             = var.client_type
+  grant_types             = var.grant_types
   access_token_validity   = var.access_token_validity
   refresh_token_threshold = var.refresh_token_threshold
   signing_key             = var.signing_key

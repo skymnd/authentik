@@ -11,6 +11,12 @@ variable "client_type" {
   default     = "confidential"
 }
 
+variable "grant_types" {
+  description = "Grant types the provider accepts. Null leaves the provider's current setting unchanged."
+  type        = list(string)
+  default     = null
+}
+
 variable "access_token_validity" {
   description = "Access token validity duration"
   type        = string

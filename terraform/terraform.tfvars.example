@@ -81,6 +81,7 @@ oauth2_providers = {
   }
   coder = {
     name                  = "Provider for Coder"
+    grant_types           = ["authorization_code", "refresh_token"]
     allowed_redirect_uris = [{ url = "https://coder.example.com/api/v2/users/oidc/callback" }]
     application_name      = "Coder"
     application_slug      = "coder"
