@@ -48,7 +48,8 @@ module "oauth2" {
     data.authentik_property_mapping_provider_scope.profile.id,
     ],
     each.key == "nextcloud" ? [authentik_property_mapping_provider_scope.nextcloud.id] : [],
-    each.key == "coder" ? [data.authentik_property_mapping_provider_scope.offline_access.id] : []
+    each.key == "coder" ? [data.authentik_property_mapping_provider_scope.offline_access.id] : [],
+    each.key == "litellm" ? [authentik_property_mapping_provider_scope.litellm.id] : []
   )
   allowed_redirect_uris    = each.value.allowed_redirect_uris
   sub_mode                 = each.value.sub_mode
@@ -188,6 +189,21 @@ resource "authentik_outpost" "ldap" {
   type               = "ldap"
   protocol_providers = [for k, v in module.ldap : v.provider_id]
   service_connection = var.ldap_outpost_service_connection_id
+}
+
+# LiteLLM reads its role from the litellm_role claim (GENERIC_USER_ROLE_ATTRIBUTE).
+# Members of "LiteLLM Admins" administer the proxy, everyone else who can sign in
+# (members of "LiteLLM Users", enforced by the application bindings) is a normal user.
+resource "authentik_property_mapping_provider_scope" "litellm" {
+  name       = "LiteLLM Role"
+  scope_name = "litellm"
+  expression = <<EOF
+groups = [group.name for group in user.groups.all()]
+
+return {
+    "litellm_role": "proxy_admin" if "LiteLLM Admins" in groups else "internal_user",
+}
+EOF
 }
 
 resource "authentik_property_mapping_provider_scope" "nextcloud" {

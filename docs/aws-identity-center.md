@@ -17,7 +17,7 @@ The Terraform lives in `terraform/`: the generic
 - The application is bound to the groups in `access_groups` only. Nobody else
   can sign in or is provisioned.
 - Groups are matched by display name, so the Authentik group names
-  (`ergo-users`, `aws-admins`) are what `terraform-aws` looks up.
+  (`aws-admins`) is what `terraform-aws` looks up.
 
 ## Switching the identity source
 

@@ -91,6 +91,20 @@ oauth2_providers = {
     meta_icon             = ""
     available_everywhere  = false
   }
+  # Add "litellm" to a user's `groups` to let them sign in, or to `admin_groups`
+  # to make them a LiteLLM proxy admin (the "LiteLLM Role" scope mapping in main.tf).
+  litellm = {
+    name                  = "Provider for LiteLLM"
+    grant_types           = ["authorization_code", "refresh_token"]
+    allowed_redirect_uris = [{ url = "https://litellm.example.com/sso/callback" }]
+    application_name      = "LiteLLM"
+    application_slug      = "litellm"
+    meta_launch_url       = "https://litellm.example.com"
+    meta_description      = "LLM gateway. Sign in to get an API key and see your spend."
+    meta_publisher        = "BerriAI"
+    meta_icon             = ""
+    available_everywhere  = false
+  }
   virt = {
     name              = "Provider for Virt"
     sub_mode          = "user_email"
@@ -151,7 +165,6 @@ roles = {}
 # 3. After enabling automatic provisioning, set scim_url and the token, then apply.
 #
 # groups = {
-#   ergo-users = { is_superuser = false }
 #   aws-admins = { is_superuser = false }
 # }
 #
@@ -159,7 +172,7 @@ roles = {}
 #   acs_url       = "https://eu-west-2.signin.aws.amazon.com/platform/saml/acs/<id>"
 #   audience      = "https://eu-west-2.signin.aws.amazon.com/platform/saml/<id>"
 #   launch_url    = "https://d-xxxxxxxxxx.awsapps.com/start"
-#   access_groups = ["ergo-users", "aws-admins"]
+#   access_groups = ["aws-admins"]
 #   # scim_url      = "https://scim.eu-west-2.amazonaws.com/<id>/scim/v2/"
 #   # scim_dry_run  = true
 # }
