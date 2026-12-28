@@ -105,6 +105,21 @@ oauth2_providers = {
     meta_icon             = ""
     available_everywhere  = false
   }
+  # Add "mealie" to a user's `groups` to let them sign in, or to `admin_groups`
+  # to make them a Mealie admin. The module creates the "Mealie Users" and
+  # "Mealie Admins" groups that Mealie checks (OIDC_USER_GROUP, OIDC_ADMIN_GROUP).
+  # /login is both the sign-in callback and the post-logout redirect.
+  mealie = {
+    name                  = "Provider for Mealie"
+    allowed_redirect_uris = [{ url = "https://meals.example.com/login" }]
+    application_name      = "Mealie"
+    application_slug      = "mealie"
+    meta_launch_url       = "https://meals.example.com"
+    meta_description      = "Recipe manager and meal planner."
+    meta_publisher        = "Mealie"
+    meta_icon             = ""
+    available_everywhere  = true
+  }
   virt = {
     name              = "Provider for Virt"
     sub_mode          = "user_email"
