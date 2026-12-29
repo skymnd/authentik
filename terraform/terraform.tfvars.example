@@ -111,6 +111,7 @@ oauth2_providers = {
   # /login is both the sign-in callback and the post-logout redirect.
   mealie = {
     name                  = "Provider for Mealie"
+    grant_types           = ["authorization_code", "refresh_token"]
     allowed_redirect_uris = [{ url = "https://meals.example.com/login" }]
     application_name      = "Mealie"
     application_slug      = "mealie"
